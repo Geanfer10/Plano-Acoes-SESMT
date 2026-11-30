@@ -313,6 +313,9 @@ svg:hover .barra:not(:hover) .bar{opacity:.55}
 .ticker[hidden]{display:none}
 .tk-lbl{flex:none;display:flex;align-items:center;gap:9px;padding:0 18px 0 32px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;
   background:linear-gradient(90deg,#C2410C,#E08A1E);box-shadow:6px 0 16px rgba(0,0,0,.12);position:relative;z-index:2;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);padding-right:28px}
+.tk-lbl{border:0;cursor:pointer;font-family:inherit}
+.tk-lbl:hover{filter:brightness(1.08)}
+.tk-ver{font-size:10.5px;font-weight:600;opacity:.85;text-transform:none;letter-spacing:0;margin-left:2px}
 .tk-lbl b{background:rgba(255,255,255,.25);border-radius:10px;padding:1px 8px;font-size:12px}
 .tk-pulse{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulso 1.4s ease-out infinite}
 @keyframes pulso{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
@@ -1102,8 +1105,9 @@ function renderTicker(){
       <span class="tk-t">${esc(x.a.desc.length>70?x.a.desc.slice(0,68)+'…':x.a.desc)}</span>
       <span class="tk-r">${esc(x.a.dep)} · ${fmt(x.a.prev)}</span></button>`;
   const bloco = V.map(item).join('<span class="tk-sep">◆</span>') + '<span class="tk-sep">◆</span>';
-  el.innerHTML = `<div class="tk-lbl"><span class="tk-pulse"></span>Vencem nos próximos 30 dias<b class="num">${V.length}</b></div>
+  el.innerHTML = `<button type="button" class="tk-lbl" id="tkTodas" title="Ver a lista das ações que vencem nos próximos 30 dias"><span class="tk-pulse"></span>Vencem nos próximos 30 dias<b class="num">${V.length}</b><span class="tk-ver">ver lista ›</span></button>
     <div class="tk-vp"><div class="tk-track"><div class="tk-half">${bloco}</div><div class="tk-half" aria-hidden="true">${bloco}</div></div></div>`;
+  document.getElementById('tkTodas').onclick = () => gaveta('Vencem nos próximos 30 dias', V.map(x => x.a), 'todas', '');
   // repete o bloco até cobrir a largura da tela, para o giro ficar contínuo
   const vp = el.querySelector('.tk-vp'), halves = el.querySelectorAll('.tk-half');
   let guard = 0;
